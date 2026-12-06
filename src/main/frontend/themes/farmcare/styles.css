@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+    --fc-primary: #1B5E36;
+    --fc-primary-dark: #134427;
+    --fc-secondary: #4CAF50;
+    --fc-bg: #F7FAF7;
+    --fc-card: #FFFFFF;
+    --fc-text: #26332A;
+    --fc-text-muted: #5C6B61;
+    --fc-accent: #E8F5E9;
+    --fc-border: #DCE7DF;
+    --fc-warning-bg: #FFF8E6;
+    --fc-warning-border: #F59E0B;
+    --fc-warning-text: #92400E;
+    --fc-danger-bg: #FEF2F2;
+    --fc-danger-border: #EF4444;
+    --fc-shadow-sm: 0 2px 8px rgba(27, 94, 54, 0.06);
+    --fc-shadow-md: 0 10px 28px rgba(27, 94, 54, 0.10);
+    --fc-radius-md: 14px;
+    --fc-radius-lg: 20px;
+
+    /* Lumo overrides */
+    --lumo-primary-color: #1B5E36;
+    --lumo-primary-color-50pct: rgba(27, 94, 54, 0.5);
+    --lumo-primary-color-10pct: rgba(27, 94, 54, 0.1);
+    --lumo-primary-text-color: #1B5E36;
+    --lumo-success-color: #4CAF50;
+    --lumo-base-color: #FFFFFF;
+    --lumo-body-text-color: #26332A;
+    --lumo-secondary-text-color: #5C6B61;
+    --lumo-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --lumo-border-radius-m: 10px;
+    --lumo-border-radius-l: 14px;
+}
+
+html, body {
+    background-color: var(--fc-bg);
+    color: var(--fc-text);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .fc-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--fc-text);
+    letter-spacing: -0.02em;
+}
+
+/* Public Navbar */
+.fc-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--fc-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 2rem;
+}
+
+.fc-navbar-inner {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.fc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fc-brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1B5E36, #4CAF50);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(27, 94, 54, 0.25);
+}
+
+.fc-brand-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--fc-primary);
+}
+
+.fc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+.fc-nav-link {
+    color: var(--fc-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0.35rem 0.25rem;
+}
+
+.fc-nav-link:hover {
+    color: var(--fc-primary);
+}
+
+/* Container */
+.fc-container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Hero Section */
+.fc-hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    border-radius: var(--fc-radius-lg);
+    overflow: hidden;
+    background:
+        linear-gradient(115deg, rgba(16, 61, 34, 0.90) 0%, rgba(27, 94, 54, 0.78) 55%, rgba(76, 175, 80, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    padding: 3.5rem;
+    box-sizing: border-box;
+    box-shadow: var(--fc-shadow-md);
+}
+
+.fc-hero-content {
+    max-width: 680px;
+    z-index: 2;
+}
+
+.fc-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(232, 245, 233, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #E8F5E9;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+}
+
+.fc-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    line-height: 1.12;
+    margin: 0 0 1rem 0;
+}
+
+.fc-hero p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    margin: 0 0 1.8rem 0;
+}
+
+/* Cards & Grids */
+.fc-card {
+    background: var(--fc-card);
+    border: 1px solid var(--fc-border);
+    border-radius: var(--fc-radius-md);
+    box-shadow: var(--fc-shadow-sm);
+    padding: 1.5rem;
+    box-sizing: border-box;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.fc-card-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--fc-shadow-md);
+    border-color: rgba(76, 175, 80, 0.55);
+}
+
+.fc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.fc-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.fc-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.fc-card-image {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    display: block;
+}
+
+/* Badges & Pills */
+.fc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--fc-accent);
+    color: var(--fc-primary);
+}
+
+.fc-badge-demo {
+    background: var(--fc-warning-bg);
+    color: var(--fc-warning-text);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.fc-badge-risk-high {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.fc-badge-risk-moderate {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+/* Safety Warning Banner */
+.fc-safety-banner {
+    background: var(--fc-warning-bg);
+    border: 1px solid var(--fc-warning-border);
+    border-left: 6px solid var(--fc-warning-border);
+    color: var(--fc-warning-text);
+    border-radius: var(--fc-radius-md);
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+.fc-btn-primary {
+    background: var(--fc-primary);
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.fc-btn-primary:hover {
+    background: var(--fc-primary-dark);
+}
+
+.fc-btn-secondary {
+    background: var(--fc-accent);
+    color: var(--fc-primary);
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fc-btn-hero-outline {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* AppLayout Sidebar */
+.fc-sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid var(--fc-border);
+    padding: 1rem 0.75rem;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.fc-sidenav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: 10px;
+    color: var(--fc-text);
+    font-weight: 500;
+    font-size: 0.93rem;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+    margin-bottom: 0.25rem;
+}
+
+.fc-sidenav-item:hover {
+    background: var(--fc-accent);
+    color: var(--fc-primary);
+}
+
+.fc-sidenav-item[highlight] {
+    background: var(--fc-primary);
+    color: #FFFFFF;
+}
+
+/* Auth Split Layout */
+.fc-auth-wrapper {
+    min-height: calc(100vh - 76px);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: var(--fc-bg);
+}
+
+.fc-auth-visual {
+    background:
+        linear-gradient(145deg, rgba(19, 68, 39, 0.88), rgba(46, 125, 50, 0.76)),
+        url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    color: #FFFFFF;
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.fc-auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.fc-auth-card {
+    width: 100%;
+    max-width: 470px;
+    background: #FFFFFF;
+    border-radius: var(--fc-radius-lg);
+    padding: 2.25rem;
+    box-shadow: var(--fc-shadow-md);
+    border: 1px solid var(--fc-border);
+    box-sizing: border-box;
+}
+
+/* Stat Card */
+.fc-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--fc-accent);
+    color: var(--fc-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer */
+.fc-footer {
+    background: #133A22;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 3rem 2rem 1.75rem 2rem;
+    margin-top: 3rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fc-footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .fc-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fc-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fc-auth-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .fc-auth-visual {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .fc-navbar {
+        padding: 0.75rem 1rem;
+    }
+    .fc-container {
+        padding: 1rem;
+    }
+    .fc-hero {
+        padding: 2rem 1.35rem;
+        min-height: 420px;
+    }
+    .fc-grid-4,
+    .fc-grid-3,
+    .fc-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .fc-auth-card {
+        padding: 1.5rem;
+    }
+}

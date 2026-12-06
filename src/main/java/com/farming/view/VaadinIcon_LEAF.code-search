@@ -1,0 +1,19 @@
+# Query: VaadinIcon.PLANT
+# ContextLines: 1
+
+3 results - 3 files
+
+src\main\java\com\farming\component\AdvisoryDetailCard.java:
+  61                  infoBlock("Registered Product Information", advisory.getRegisteredProductInfo(), VaadinIcon.CHECK_CIRCLE),
+  62:                 infoBlock("Applicable Crop & Pest", advisory.getApplicableCropAndPest(), VaadinIcon.CHECK_CIRCLE),
+  63                  infoBlock("Product-Label Instructions", advisory.getProductLabelInstructions(), VaadinIcon.CLIPBOARD_TEXT),
+
+src\main\java\com\farming\component\MainAppLayout.java:
+  104                  navItem("Pesticide Advisory", VaadinIcon.SHIELD, AdvisoryView.class),
+  105:                 navItem("Crop Information", VaadinIcon.CHECK_CIRCLE, CropsView.class),
+  106                  navItem("Pest Information", VaadinIcon.BUG, PestsView.class),
+
+src\main\java\com\farming\view\AdminDashboardView.java:
+  122                  new StatCard("Total Farmers", String.valueOf(userService.countFarmers()), "Registered accounts", VaadinIcon.USERS, null),
+  123:                 new StatCard("Total Crops", String.valueOf(cropService.count()), "Active crop records", VaadinIcon.CHECK_CIRCLE, null),
+  124                  new StatCard("Total Pests", String.valueOf(pestService.count()), "Pest diagnostics", VaadinIcon.BUG, null),
