@@ -17,6 +17,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
@@ -31,7 +33,7 @@ import java.util.List;
 @Route(value = "organic", layout = MainAppLayout.class)
 @PageTitle("Organic Farming Solutions | FarmCare")
 @AnonymousAllowed
-public class OrganicSolutionsView extends VerticalLayout {
+public class OrganicSolutionsView extends VerticalLayout implements BeforeEnterObserver {
 
     private final OrganicSolutionService organicService;
     private final SecurityService securityService;
@@ -71,6 +73,14 @@ public class OrganicSolutionsView extends VerticalLayout {
         add(container);
 
         refreshCards();
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        event.getLocation().getQueryParameters().getSingleParameter("category").ifPresent(cat -> {
+            categoryFilter.setValue(cat);
+            refreshCards();
+        });
     }
 
     private HorizontalLayout buildFilterBar() {

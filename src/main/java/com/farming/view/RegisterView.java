@@ -1,5 +1,6 @@
 package com.farming.view;
 
+import com.farming.component.AgriVoiceFactory;
 import com.farming.component.PublicNavbar;
 import com.farming.security.SecurityService;
 import com.farming.service.UserService;
@@ -34,7 +35,7 @@ public class RegisterView extends VerticalLayout {
 
     private final UserService userService;
 
-    public RegisterView(UserService userService, SecurityService securityService) {
+    public RegisterView(UserService userService, SecurityService securityService, AgriVoiceFactory agriVoiceFactory) {
         this.userService = userService;
         setPadding(false);
         setSpacing(false);
@@ -156,7 +157,7 @@ public class RegisterView extends VerticalLayout {
 
         card.add(badge, title, sub, errorBanner, form, registerBtn, loginRow);
         container.add(card);
-        add(container);
+        add(container, agriVoiceFactory.createWidget());
     }
 
     private String validate(TextField fullName, EmailField email, TextField mobile,

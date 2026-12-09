@@ -1,5 +1,6 @@
 package com.farming.view;
 
+import com.farming.component.AgriVoiceFactory;
 import com.farming.component.PublicNavbar;
 import com.farming.entity.Role;
 import com.farming.entity.UserAccount;
@@ -35,7 +36,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private final SecurityService securityService;
 
-    public LoginView(SecurityService securityService) {
+    public LoginView(SecurityService securityService, AgriVoiceFactory agriVoiceFactory) {
         this.securityService = securityService;
         setPadding(false);
         setSpacing(false);
@@ -48,7 +49,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         wrapper.setWidthFull();
 
         wrapper.add(buildVisualPanel(), buildLoginCard());
-        add(wrapper);
+        add(wrapper, agriVoiceFactory.createWidget());
     }
 
     @Override

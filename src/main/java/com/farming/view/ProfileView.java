@@ -3,8 +3,10 @@ package com.farming.view;
 import com.farming.component.MainAppLayout;
 import com.farming.component.PageHeader;
 import com.farming.entity.PesticideAdvisory;
+import com.farming.entity.PlantScanRecord;
 import com.farming.entity.UserAccount;
 import com.farming.security.SecurityService;
+import com.farming.service.PlantDoctorService;
 import com.farming.service.UserService;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -23,6 +25,8 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import jakarta.annotation.security.PermitAll;
 
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -33,13 +37,17 @@ import java.util.Set;
 @PermitAll
 public class ProfileView extends VerticalLayout {
 
+    private static final DateTimeFormatter SCAN_FMT = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm");
+
     private final SecurityService securityService;
     private final UserService userService;
+    private final PlantDoctorService plantDoctorService;
     private final Div container = new Div();
 
-    public ProfileView(SecurityService securityService, UserService userService) {
+    public ProfileView(SecurityService securityService, UserService userService, PlantDoctorService plantDoctorService) {
         this.securityService = securityService;
         this.userService = userService;
+        this.plantDoctorService = plantDoctorService;
 
         setPadding(false);
         setSpacing(false);
@@ -71,7 +79,77 @@ public class ProfileView extends VerticalLayout {
         grid.getStyle().set("margin-top", "1.5rem");
 
         grid.add(buildDetailsCard(user), buildSavedAdvisoriesCard(user));
-        container.add(header, grid);
+        Div scansCard = buildSavedScansCard(user);
+        scansCard.getStyle().set("margin-top", "1.5rem");
+        container.add(header, grid, scansCard);
+    }
+
+    private Div buildSavedScansCard(UserAccount user) {
+        Div card = new Div();
+        card.addClassName("fc-card");
+
+        HorizontalLayout head = new HorizontalLayout();
+        head.setWidthFull();
+        head.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
+        head.setAlignItems(FlexComponent.Alignment.CENTER);
+        head.getStyle().set("margin-bottom", "1rem").set("flex-wrap", "wrap").set("gap", "0.5rem");
+
+        H3 heading = new H3("Saved AI Plant Doctor Scans");
+        heading.getStyle().set("margin", "0").set("color", "#1B5E36");
+        Button scanBtn = new Button("Open AI Plant Doctor", VaadinIcon.CAMERA.create(),
+                e -> UI.getCurrent().navigate(PlantDoctorView.class));
+        scanBtn.addClassName("fc-btn-secondary");
+        head.add(heading, scanBtn);
+        card.add(head);
+
+        List<PlantScanRecord> savedScans = plantDoctorService.findSavedForUser(user.getId());
+        if (savedScans.isEmpty()) {
+            Paragraph empty = new Paragraph("You have not saved any AI Plant Doctor scan results yet.");
+            empty.getStyle().set("color", "#5C6B61").set("margin", "0");
+            card.add(empty);
+            return card;
+        }
+
+        for (PlantScanRecord scan : savedScans) {
+            Div item = new Div();
+            item.getStyle()
+                    .set("background", "#F7FAF7")
+                    .set("border", "1px solid #DCE7DF")
+                    .set("border-radius", "12px")
+                    .set("padding", "0.9rem")
+                    .set("margin-bottom", "0.75rem");
+
+            HorizontalLayout row = new HorizontalLayout();
+            row.setWidthFull();
+            row.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
+            row.setAlignItems(FlexComponent.Alignment.CENTER);
+            row.getStyle().set("flex-wrap", "wrap").set("gap", "0.5rem");
+
+            VerticalLayout info = new VerticalLayout();
+            info.setPadding(false);
+            info.setSpacing(false);
+            Span title = new Span(scan.getDetectedCrop() + " — " + scan.getSuspectedCondition());
+            title.getStyle().set("font-weight", "700").set("color", "#1B5E36");
+            Span meta = new Span(SCAN_FMT.format(scan.getCreatedAt()) + " • " + scan.getHealthStatus());
+            meta.getStyle().set("font-size", "0.82rem").set("color", "#5C6B61");
+            info.add(title, meta);
+
+            HorizontalLayout btns = new HorizontalLayout();
+            Button openBtn = new Button("View in Plant Doctor", e -> UI.getCurrent().navigate(PlantDoctorView.class));
+            openBtn.addClassName("fc-btn-secondary");
+            Button delBtn = new Button(VaadinIcon.TRASH.create(), e -> {
+                plantDoctorService.deleteScan(scan.getId(), user.getId());
+                Notification.show("Saved scan removed.", 2500, Notification.Position.TOP_END);
+                renderContent();
+            });
+            delBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY);
+            btns.add(openBtn, delBtn);
+
+            row.add(info, btns);
+            item.add(row);
+            card.add(item);
+        }
+        return card;
     }
 
     private Div buildDetailsCard(UserAccount user) {

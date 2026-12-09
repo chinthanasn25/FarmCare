@@ -2,6 +2,7 @@ package com.farming.view;
 
 import java.util.List;
 
+import com.farming.component.AgriVoiceFactory;
 import com.farming.component.FooterComponent;
 import com.farming.component.PublicNavbar;
 import com.farming.entity.AwarenessArticle;
@@ -35,7 +36,9 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 @AnonymousAllowed
 public class HomeView extends VerticalLayout {
 
-    public HomeView(SecurityService securityService, AwarenessArticleService articleService) {
+    public HomeView(SecurityService securityService,
+                    AwarenessArticleService articleService,
+                    AgriVoiceFactory agriVoiceFactory) {
         setPadding(false);
         setSpacing(false);
         setWidthFull();
@@ -53,7 +56,7 @@ public class HomeView extends VerticalLayout {
                 buildAwarenessSection(articleService)
         );
 
-        add(container, new FooterComponent());
+        add(container, new FooterComponent(), agriVoiceFactory.createWidget());
     }
 
     private Div buildHero(SecurityService securityService) {

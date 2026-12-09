@@ -20,6 +20,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
@@ -32,7 +34,7 @@ import java.util.List;
 @Route(value = "pests", layout = MainAppLayout.class)
 @PageTitle("Pest Information | FarmCare")
 @AnonymousAllowed
-public class PestsView extends VerticalLayout {
+public class PestsView extends VerticalLayout implements BeforeEnterObserver {
 
     private final PestService pestService;
     private final CropService cropService;
@@ -74,6 +76,19 @@ public class PestsView extends VerticalLayout {
         add(container);
 
         refreshCards();
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        event.getLocation().getQueryParameters().getSingleParameter("crop").ifPresent(cropName -> {
+            cropService.findAll().stream()
+                    .filter(c -> c.getName().equalsIgnoreCase(cropName.trim()))
+                    .findFirst()
+                    .ifPresent(matched -> {
+                        cropFilter.setValue(matched);
+                        refreshCards();
+                    });
+        });
     }
 
     private HorizontalLayout buildFilterBar() {

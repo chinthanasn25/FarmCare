@@ -2,6 +2,7 @@ package com.farming.component;
 
 import java.util.Optional;
 
+import com.farming.entity.PlantScanRecord;
 import com.farming.entity.UserAccount;
 import com.farming.security.SecurityService;
 import com.farming.view.AdminDashboardView;
@@ -13,6 +14,7 @@ import com.farming.view.HomeView;
 import com.farming.view.LoginView;
 import com.farming.view.OrganicSolutionsView;
 import com.farming.view.PestsView;
+import com.farming.view.PlantDoctorView;
 import com.farming.view.ProfileView;
 import com.farming.view.RegisterView;
 import com.vaadin.flow.component.Component;
@@ -35,12 +37,19 @@ import com.vaadin.flow.router.RouterLink;
 public class MainAppLayout extends AppLayout {
 
     private final SecurityService securityService;
+    private final AgriVoiceWidget agriVoiceWidget;
 
-    public MainAppLayout(SecurityService securityService) {
+    public MainAppLayout(SecurityService securityService, AgriVoiceFactory agriVoiceFactory) {
         this.securityService = securityService;
+        this.agriVoiceWidget = agriVoiceFactory.createWidget();
         setPrimarySection(Section.DRAWER);
         createHeader();
         createDrawer();
+        getElement().appendChild(agriVoiceWidget.getElement());
+    }
+
+    public void openAgriVoiceWithScan(PlantScanRecord scan) {
+        agriVoiceWidget.openWithScanContext(scan);
     }
 
     private void createHeader() {
@@ -111,6 +120,7 @@ public class MainAppLayout extends AppLayout {
         }
 
         drawer.add(
+                navItem("AI Plant Doctor", VaadinIcon.CAMERA, PlantDoctorView.class),
                 navItem("Pesticide Advisory", VaadinIcon.SHIELD, AdvisoryView.class),
                 navItem("Crop Information", VaadinIcon.CHECK_CIRCLE, CropsView.class),
                 navItem("Pest Information", VaadinIcon.BUG, PestsView.class),

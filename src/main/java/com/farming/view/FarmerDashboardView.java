@@ -95,6 +95,7 @@ public class FarmerDashboardView extends VerticalLayout {
         Div grid = new Div();
         grid.addClassName("fc-grid-4");
         grid.add(
+                quickActionCard("AI Plant Doctor", "Scan crop or leaf photo with AI", VaadinIcon.CAMERA, "plant-doctor"),
                 quickActionCard("Check Pesticide Advisory", "Select crop & pest for label safety", VaadinIcon.SHIELD, "advisory"),
                 quickActionCard("Browse Crop Guides", "Soil, climate & irrigation needs", VaadinIcon.CHECK_CIRCLE, "crops"),
                 quickActionCard("Organic Farming Hub", "Neem, compost & biocontrol", VaadinIcon.LIGHTBULB, "organic"),
