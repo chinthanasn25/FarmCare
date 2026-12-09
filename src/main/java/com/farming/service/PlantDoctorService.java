@@ -1,10 +1,10 @@
 package com.farming.service;
 
+import java.util.List;
+
 import com.farming.entity.OrganicSolution;
 import com.farming.entity.PlantScanRecord;
 import com.farming.entity.UserAccount;
-
-import java.util.List;
 
 public interface PlantDoctorService {
     PlantScanRecord analyzeImage(byte[] imageBytes, String mimeType, UserAccount currentUser);

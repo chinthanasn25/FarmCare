@@ -1,18 +1,19 @@
 package com.farming.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Base64;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
  * Secure backend client for external AI multimodal and text generation APIs.
@@ -136,8 +137,13 @@ public class AiGatewayClient {
 
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new IllegalStateException("AI provider returned HTTP " + response.statusCode());
-            }
+    System.err.println("Gemini HTTP Status: " + response.statusCode());
+    System.err.println("Gemini Error Response: " + response.body());
+
+    throw new IllegalStateException(
+            "AI provider returned HTTP " + response.statusCode()
+    );
+}
 
             JsonNode json = objectMapper.readTree(response.body());
             JsonNode textNode = json.path("candidates").path(0).path("content").path("parts").path(0).path("text");
