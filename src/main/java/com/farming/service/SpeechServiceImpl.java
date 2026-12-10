@@ -1,11 +1,5 @@
 package com.farming.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.springframework.stereotype.Service;
-
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -15,6 +9,13 @@ import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.stereotype.Service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 /**
  * Backend Speech-to-Text and Text-to-Speech integration supporting English, Kannada, Hindi,
  * Telugu, Tamil, Malayalam, Marathi, and Bengali without exposing API credentials to the client.
@@ -23,7 +24,7 @@ import java.util.UUID;
 public class SpeechServiceImpl implements SpeechService {
 
     private static final List<String> ALL_STT_CODES = List.of(
-            "en-IN", "kn-IN", "hi-IN", "te-IN", "ta-IN", "ml-IN", "mr-IN", "bn-IN"
+             "kn-IN","en-IN", "hi-IN", "te-IN", "ta-IN", "ml-IN"
     );
 
     private final AiGatewayClient aiClient;
@@ -115,7 +116,7 @@ public class SpeechServiceImpl implements SpeechService {
         String sys = """
                 You are a multilingual speech transcription engine for Indian and English agricultural speech.
                 Transcribe the spoken audio accurately in its original script or language.
-                Identify the spoken language as one of: en-IN, kn-IN, hi-IN, te-IN, ta-IN, ml-IN, mr-IN, bn-IN.
+                Identify the spoken language as one of:  kn-IN, en-IN, hi-IN, te-IN, ta-IN, ml-IN.
                 Return ONLY valid JSON:
                 {"detectedLanguage": "en-IN", "transcript": "exact spoken words"}
                 """;
